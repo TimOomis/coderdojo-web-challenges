@@ -232,19 +232,29 @@
     return true;
   }
 
-  var solvedCount = 0;
+  // solvedCount[""] counts every tile; solvedCount["2"] only the tiles of level 2.
+  var solvedCount = { "": 0 };
+  var nextTile = null;
   document.querySelectorAll("[data-challenge-tile]").forEach(function (tile) {
     if (localStorage.getItem(solvedKey(tile.dataset.challengeTile))) {
       tile.classList.replace("challenge-tile--open", "challenge-tile--solved");
-      solvedCount++;
+      solvedCount[""]++;
+      var level = tile.dataset.level;
+      if (level) solvedCount[level] = (solvedCount[level] || 0) + 1;
     } else if (lockIfClosed(tile, "challenge-tile--locked")) {
       tile.classList.remove("challenge-tile--open");
+    } else if (!nextTile) {
+      nextTile = tile;
     }
   });
 
+  // The first open challenge that isn't solved yet gets a border and says "Up next".
+  if (nextTile) nextTile.classList.add("challenge-tile--next");
+
   document.querySelectorAll("[data-progress]").forEach(function (box) {
-    box.querySelector("progress").value = solvedCount;
-    box.querySelector("[data-progress-count]").textContent = solvedCount;
+    var count = solvedCount[box.dataset.progress] || 0;
+    box.querySelector("progress").value = count;
+    box.querySelector("[data-progress-count]").textContent = count;
   });
 
   document.querySelectorAll(".challenge-nav__link").forEach(function (link) {

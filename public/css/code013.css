@@ -949,6 +949,42 @@ a.challenge-tile:hover {
 .challenge-tile--locked [data-status="locked"] {
   display: inline;
 }
+/* The next challenge to do: a border around the tile, and "Up next" instead of "Start" */
+.challenge-tile--next {
+  outline: 4px solid var(--color-link);
+  outline-offset: 4px;
+}
+.challenge-tile--next [data-status="open"] {
+  display: none;
+}
+.challenge-tile--next [data-status="next"] {
+  display: inline;
+}
+
+/* --- Levels: the overview groups the challenges by level, easiest first ---
+   Site-specific for coderdojo-web-challenges, like the playground below.
+   Move it into the design system (DESIGN.md) once it's settled. */
+.level {
+  margin-top: var(--space-5);
+}
+.level__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin-bottom: var(--space-2);
+}
+.level__title {
+  margin: 0;
+}
+.progress--small {
+  max-width: 24rem;
+  margin-bottom: var(--space-3);
+  font-size: var(--size-small);
+}
+.progress--small progress {
+  height: 0.5rem;
+}
 
 /* --- Challenge nav: previous / all challenges / next, under a challenge --- */
 .challenge-nav {
@@ -1212,7 +1248,7 @@ a.challenge-tile:hover {
 
 /* --- Playground: edit the code of a small web page and see the result ---
    Site-specific prototype for coderdojo-web-challenges (built by public/js/playground.js).
-   Move it into the design system (DESIGN.md, StyleguidePage) once it's settled. */
+   Move it into the design system (DESIGN.md) once it's settled. */
 .playground__code {
   display: block;
   width: 100%;
@@ -1281,7 +1317,7 @@ a.challenge-tile:hover {
    <html data-season="..."> is set by /js/season.js (by date, or the visitor's
    choice in the palette menu). A season only swaps the accent tokens and adds a
    decoration; the topbar, footer, links and text keep the code013 colours.
-   The selectors also work on any element, so the style guide can preview a season.
+   The selectors also work on any element, not only <html>.
    White text on --color-accent, --color-banner and the tiles stays at 4.5:1 or more.
    ======================================================================== */
 [data-season="sinterklaas"] {

@@ -9,7 +9,6 @@ import { getLang, useTranslations, links } from '../i18n/ui';
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 const home = getRelativeLocaleUrl(lang, '');
-const isHome = Astro.url.pathname === home;
 ---
 
 <header class="topbar">
@@ -19,7 +18,6 @@ const isHome = Astro.url.pathname === home;
     </a>
     <nav class="topbar__nav" aria-label={t('nav.label')}>
       <ul class="topbar__links">
-        <li><a href={home} aria-current={isHome ? 'page' : undefined}>{t('nav.challenges')}</a></li>
         <li><a href={links.mainSite}>{t('nav.main-site')}</a></li>
       </ul>
     </nav>

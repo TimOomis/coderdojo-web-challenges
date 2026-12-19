@@ -6,5 +6,5 @@ export const devtoolsTabs = ['console', 'elements', 'edit', 'sources', 'resource
 
 export type DevtoolsTab = (typeof devtoolsTabs)[number];
 
-/** Tabs on pages that don't choose: the overview, the style guide, and challenges without `devtools:`. */
+/** Tabs on pages that don't choose: the overview and challenges without `devtools:`. */
 export const defaultDevtools: DevtoolsTab[] = ['console'];

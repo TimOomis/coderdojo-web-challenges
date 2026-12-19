@@ -2,7 +2,7 @@
 number: 2
 title: The locked door
 summary: The answer is behind this button. But the button won't budge.
-difficulty: 2
+difficulty: 1
 answer: 2c70e12b7a0646f92279f427c7b38e7334d8e5389cff167a1dc30e73f826b683
 answerCheck: sha256
 devtools: [console, elements, edit]

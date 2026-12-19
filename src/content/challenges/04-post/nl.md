@@ -2,7 +2,7 @@
 number: 4
 title: Post!
 summary: Er is iets bezorgd. Maar wat?
-difficulty: 3
+difficulty: 4
 answer: 6f6d1e5ab1aa63b272580d30dd523d84242ea21dceb9f824e583691b3dcdae35
 answerCheck: sha256
 devtools: [console, network]

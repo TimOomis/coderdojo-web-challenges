@@ -2,7 +2,7 @@
 number: 2
 title: De dichte deur
 summary: Achter deze knop ligt het antwoord. Maar de knop wil niet.
-difficulty: 2
+difficulty: 1
 answer: a85d7eef5626d9570f4c725aaf30c771d2c2587153d9dc16f298f061213a339a
 answerCheck: sha256
 devtools: [console, elements, edit]

@@ -2,7 +2,7 @@
 number: 4
 title: Mail!
 summary: Something was delivered. But what?
-difficulty: 3
+difficulty: 4
 answer: e0afcdbf6ad4adf566c572d7f7c34d4dfb85e5122bba750d6a3a5842f915d39b
 answerCheck: sha256
 devtools: [console, network]

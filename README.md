@@ -46,7 +46,9 @@ How it's set up:
 
 ## Challenges
 
-Each challenge is one folder in `src/content/challenges/` with `nl.md`, `en.md` and its own files. Front matter as in GUIDE.md §4, plus:
+Each challenge is one folder in `src/content/challenges/` with `nl.md`, `en.md` and its own files. Its `difficulty` (1–5) is also its **level**: the home page groups the challenges into level sections, each with its own progress bar, and puts a border around the first unsolved challenge ("Up next"). Level names are `level.1`–`level.5` in `ui.ts`. Levels don't lock: kids may skip ahead.
+
+Front matter as in GUIDE.md §4, plus:
 
 | Field | What |
 | --- | --- |
@@ -74,7 +76,7 @@ A **playground** shows the full source of a small web page in a code box, with t
 - `data-src` is a file in the challenge folder. Use one per language (`page.nl.html`, `page.en.html`) when the page has visible text.
 - `data-done` is a CSS selector. When the page in the window has that element **with text in it**, the widget turns green with confetti (`code013.solve`). The answer form still decides whether the challenge counts as solved.
 - Design the page so the answer only appears when the fixed code *runs*, not as plain text in the source.
-- `public/js/playground.js` builds the widget and `ChallengePage` loads it on every challenge page. The styles are under "Playground" in `code013.css`. They're site-specific for now: move them into the design system (DESIGN.md, the style guide) once the widget is settled.
+- `public/js/playground.js` builds the widget and `ChallengePage` loads it on every challenge page. The styles are under "Playground" in `code013.css`. They're site-specific for now: move them into the design system (DESIGN.md) once the widget is settled.
 - The page runs in an `<iframe srcdoc>` on the same origin, so its `console.log` messages go to the browser console, not to Eruda.
 
 Each proof challenge tests one capability:

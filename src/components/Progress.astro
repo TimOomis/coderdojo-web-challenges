@@ -1,16 +1,19 @@
 ---
 // "3 of 10 solved" with a bar. The count is filled in by /js/code013.js.
+// With `level`, it only counts the tiles of that level (and is drawn smaller).
 import { getLang, useTranslations } from '../i18n/ui';
 
 const t = useTranslations(getLang(Astro.currentLocale));
 
 interface Props {
   total: number;
+  /** Optional: only count the challenges of this level (1–5). */
+  level?: number;
 }
-const { total } = Astro.props;
+const { total, level } = Astro.props;
 ---
 
-<div class="progress" data-progress>
+<div class:list={['progress', { 'progress--small': level }]} data-progress={level ?? ''}>
   <span><span data-progress-count>0</span> {t('progress.of')} {total} {t('progress.solved')}</span>
   <progress max={total} value="0" aria-label={t('progress.solved')}></progress>
 </div>

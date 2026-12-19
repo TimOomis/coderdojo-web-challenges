@@ -2,7 +2,7 @@
 number: 5
 title: The treasure chest
 summary: Captain Code made a page for his treasure chest. But where is the chest?
-difficulty: 3
+difficulty: 2
 answer: d1068beeb96a6a79937661d5cc9f290dddaa5730e64b7ab2b238078a1194c614
 answerCheck: sha256
 hints:

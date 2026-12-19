@@ -2,7 +2,7 @@
 number: 5
 title: De schatkist
 summary: Kapitein Code heeft een pagina voor zijn schatkist gemaakt. Maar waar is de kist?
-difficulty: 3
+difficulty: 2
 answer: e48cc79c18f2a0a8dcf4747ae1be2072fd30bd3c2c245a6a3ae434238bb09123
 answerCheck: sha256
 hints:
