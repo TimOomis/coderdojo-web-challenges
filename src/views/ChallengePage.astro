@@ -1,0 +1,88 @@
+---
+// One challenge: banner, story (with an optional widget), answer form, hints and
+// links to the previous and next challenge. Before its opensOn date, a notice says when it opens
+// (shown by /js/code013.js; the page itself still works, so curious kids can peek).
+// Scripts listed in the challenge's `scripts:` field live in the challenge's own folder
+// and are served unchanged at /files/<slug>/<file> (see src/pages/files/), just like its
+// `styles:` and any other file in the folder. `devtools:` picks the tabs of the DevTools panel.
+// Used by src/pages/[challenge].astro (NL) and src/pages/en/[challenge].astro (EN).
+import { render } from 'astro:content';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Banner from '../components/Banner.astro';
+import Difficulty from '../components/Difficulty.astro';
+import Hint from '../components/Hint.astro';
+import AnswerForm from '../components/AnswerForm.astro';
+import ChallengeNav from '../components/ChallengeNav.astro';
+import Notice from '../components/Notice.astro';
+import { formatDate } from '../lib/dates';
+import { getLang, useTranslations } from '../i18n/ui';
+import { asset } from '../lib/paths';
+import { slugOf, fileUrl, getNeighbours, type Challenge } from '../lib/challenges';
+import { defaultDevtools } from '../lib/devtools';
+
+interface Props {
+  entry: Challenge;
+}
+const { entry } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const { Content } = await render(entry);
+const { number, title, summary, difficulty, answer, answerCheck, hints, scripts, styles, devtools, opensOn } =
+  entry.data;
+const { previous, next } = await getNeighbours(lang, entry);
+// A new hint unlocks after every HINT_STEP different wrong answers (see /js/hints.js).
+const HINT_STEP = 3;
+---
+
+<BaseLayout
+  title={`${t('challenge.number')} ${number}: ${title}`}
+  description={summary}
+  devtools={devtools ?? defaultDevtools}
+>
+  <Fragment slot="head">
+    {styles.map((file) => <link rel="stylesheet" href={fileUrl(entry, file)} />)}
+  </Fragment>
+  <Banner title={`${number}. ${title}`} lead={summary} />
+
+  <section class="section">
+    {/* data-challenge-files: where this challenge's own files live (used by js/playground.js) */}
+    <div class="container prose" data-challenge-files={fileUrl(entry, '')}>
+      {
+        opensOn && (
+          <div data-opens-notice data-opens-on={opensOn} hidden>
+            <Notice type="warning" title={t('challenge.opens.title')}>
+              <p>{t('challenge.opens.text').replace('{date}', formatDate(lang, opensOn))}</p>
+            </Notice>
+          </div>
+        )
+      }
+      <p><Difficulty level={difficulty} /></p>
+      <Content />
+
+      <AnswerForm challenge={slugOf(entry)} answer={answer} check={answerCheck} />
+
+      {
+        hints.length > 0 && (
+          <div data-hints data-challenge={slugOf(entry)} data-locked-text={t('hint.locked')}>
+            <h2>{t('challenge.hints')}</h2>
+            <p>{t('challenge.hints.intro')}</p>
+            {hints.map((hint, i) => (
+              <Hint title={`${t('challenge.hint')} ${i + 1}`} unlockAfter={(i + 1) * HINT_STEP}>
+                <p set:html={hint} />
+              </Hint>
+            ))}
+          </div>
+        )
+      }
+
+      <ChallengeNav previous={previous} next={next} overview={getRelativeLocaleUrl(lang, '')} />
+    </div>
+  </section>
+
+  <Fragment slot="scripts">
+    {hints.length > 0 && <script is:inline src={asset('js/hints.js')}></script>}
+    <script is:inline src={asset('js/playground.js')}></script>
+    {scripts.map((file) => <script is:inline src={fileUrl(entry, file)}></script>)}
+  </Fragment>
+</BaseLayout>

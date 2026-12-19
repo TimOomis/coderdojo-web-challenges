@@ -1,2 +1,88 @@
 # coderdojo-web-challenges
-Web-development adjacent challenges for students of CoderDojo
+
+Web-development challenges for CoderDojo Tilburg students: HTML, CSS, JavaScript, reading code, and the browser's developer tools. The site is built with the code013 design system (Astro, Dutch at `/` and English at `/en/`).
+
+```powershell
+npm install
+npm run dev      # http://localhost:4321/
+npm run build    # builds to dist/ and runs the code013 output check
+npm run hash -- "answer"
+```
+
+The design-system rules (only `code013.css`, all text through `src/i18n/ui.ts`, no hard-coded `/` paths, readable output) still apply. See the `code013-design` skill (AGENTS.md, DESIGN.md, GUIDE.md).
+
+## DevTools in the page: Eruda
+
+Every page has [Eruda](https://github.com/liriliri/eruda) (MIT), a DevTools panel that lives inside the page. Kids open it with the purple **</> DevTools** button at the bottom right. It works the same on every laptop, Chromebook and tablet, so challenges don't depend on F12 or on one particular browser.
+
+| File | What it does |
+| --- | --- |
+| `public/js/vendor/eruda.js` | Eruda **3.4.3**, copied unchanged from `node_modules/eruda/eruda.js` |
+| `public/js/devtools.js` | Starts Eruda with the page's tabs, keeps the console tidy, follows light/dark, makes the button clear |
+| `public/js/devtools-edit.js` | Adds editing to Eruda's **Elements** tab |
+| `public/js/devtools-intro.js` | The **Start** tab: a welcome that explains the panel and this page's tabs |
+| `src/lib/devtools.ts` | The list of tabs, and the default for pages that don't choose |
+
+How it's set up:
+
+- **It loads at the top of `<body>`.** Eruda only sees console messages written *after* it starts, so it has to come before every other script. It can't go in `<head>`, because its Elements tab needs `<body>` to exist.
+- **Tidy console.** On every page load, `devtools.js` sets `displayExtraInfo: false`, `catchGlobalErr: true`, `displayIfErr: false` and `maxLogNum: 200`. Eruda remembers settings in `localStorage`, so these are set again each time. Eruda hides its own `eruda-*` keys in the Resources tab.
+- **Tabs per challenge.** A challenge lists its tabs in `devtools:` (see below). Early challenges show only Console, and later ones add more. Settings is always there.
+- **Credit.** The button no longer says "Eruda", so the footer of every page credits it (`footer.devtools` in `ui.ts`, link in `links.eruda`).
+- **Theme.** Eruda switches between Light and Dark along with the site's toggle.
+- **The button.** Eruda's own entry button is a faint grey gear. `devtools.js` turns it into a purple `</> DevTools` button that the keyboard can reach (Tab, then Enter). It starts in the bottom-right corner, 40 px from the right (clear of the scrollbar) and 24 px from the bottom. Kids can drag it elsewhere and Eruda remembers that, but it is always kept at least that far from those edges.
+- **No blue page.** On a wide screen, Elements colours the selected element on the page. Eruda selects `<body>` until you pick something, which turned the whole page blue. On pages where Elements is the first tab, Eruda even did that while starting, with the panel closed. `devtools.js` only highlights while the panel is open and never `<body>` or `<html>`; closing the panel clears the highlight, and reopening it on Elements brings back the one you picked. It wraps the internal `elements._detail._highlight`.
+- **Start tab.** The first tab of the panel welcomes kids, says nothing they change can break anything, and explains each tab this page has (plus the editing tip if `edit` is on). The first time someone opens the DevTools, the panel opens on Start; after that on Console. "Seen it" is the `devtools-intro-seen` key in `localStorage` (with the base path in front in a sub-folder). Texts: `devtools.intro.*` in `ui.ts`.
+- **Editing in Elements.** Eruda's Elements tree has no editing of its own; `devtools-edit.js` adds it, Chrome-style:
+  - double-click an attribute to change it in place (Enter saves, Escape cancels, empty removes it);
+  - double-click a tag name or text, or click **✎ Bewerk/Edit** in the Elements toolbar, to edit that element as HTML right under its line.
+
+  Changes are patched onto the **same** element, so event listeners from challenge scripts keep working, and a typo never breaks the real element. Turn it on with `edit` in a challenge's `devtools:` list. It relies on Eruda internals (`eruda.get('elements')._curNode` and the `luna-dom-viewer-*` class names), which is why the version is pinned.
+- **Settings and texts.** `BaseLayout` puts the page's tabs and the DevTools texts (`devtools.*` in `ui.ts`) in `<script type="application/json" id="devtools-config">` in `<head>`, so they don't clutter the `<html>` line in Elements.
+- **Vendor-UI exception.** Eruda renders inside a shadow DOM that `code013.css` can't reach. The button and the edit boxes therefore have small `<style>` blocks of their own inside that shadow root. They use neutral greys and the code013 colour tokens, which do reach inside. This is the only styling outside `code013.css`.
+- **Eruda's own UI is English only.** Hints name the tabs in English (Console, Elements, Resources, Sources, Network) in both languages.
+
+**Updating Eruda:** run `npm i -D --save-exact eruda@<version>`. Copy `node_modules/eruda/eruda.js` over the vendor file, keep the header, and remove the `sourceMappingURL` line. Then check that double-clicking `disabled` in challenge 2 still works, and that the button and the ✎ button still look right.
+
+## Challenges
+
+Each challenge is one folder in `src/content/challenges/` with `nl.md`, `en.md` and its own files. Front matter as in GUIDE.md §4, plus:
+
+| Field | What |
+| --- | --- |
+| `devtools` | Tabs in the panel: `console`, `elements`, `sources`, `resources`, `network`, `info`, plus `edit` to allow editing in Elements. Default: `[console]`. |
+| `styles` | CSS files in the folder to load on the page, e.g. `[vault.css]`. |
+| `scripts` | JS files in the folder to load on the page (as in GUIDE.md). |
+
+Name these files, and the ids and classes they use, in English (`door.js`, `vault.css`, `message.json`), so the code reads the same for every kid. The folder name (the URL) and the story stay in the page's language.
+
+Every `.js`, `.css`, `.json`, `.html`, `.txt` and `.svg` file in a challenge folder is published unchanged at `/files/<folder>/<file>`. A script can `fetch()` a JSON file from there (and it shows up in Network), and a story can load an `.html` page in an `<iframe>`. To build a URL to a sibling file, use `new URL("file.json", document.currentScript.src)` so it also works in a sub-folder.
+
+These files are left out of Prettier and the output check (`.prettierignore`, `scripts/check-output.mjs`), so a puzzle page is published exactly as written, even when it's broken on purpose.
+
+## Playground widget (prototype)
+
+A **playground** shows the full source of a small web page in a code box, with the page itself in a window below it. Kids change the code and click *Run* (or press Ctrl + Enter), and the window redraws. It's the "copy the source and fix it" counterpart to editing in Elements: Elements changes the live page, and the playground changes a page's source.
+
+```html
+<div class="widget playground" id="chest" data-src="page.nl.html" data-done="#treasure"
+  data-label-code="…" data-label-preview="…" data-run="…" data-reset="…" data-solved="…" data-error="…">
+<p class="widget__title">…</p>
+</div>
+```
+
+- `data-src` is a file in the challenge folder. Use one per language (`page.nl.html`, `page.en.html`) when the page has visible text.
+- `data-done` is a CSS selector. When the page in the window has that element **with text in it**, the widget turns green with confetti (`code013.solve`). The answer form still decides whether the challenge counts as solved.
+- Design the page so the answer only appears when the fixed code *runs*, not as plain text in the source.
+- `public/js/playground.js` builds the widget and `ChallengePage` loads it on every challenge page. The styles are under "Playground" in `code013.css`. They're site-specific for now: move them into the design system (DESIGN.md, the style guide) once the widget is settled.
+- The page runs in an `<iframe srcdoc>` on the same origin, so its `console.log` messages go to the browser console, not to Eruda.
+
+Each proof challenge tests one capability:
+
+| Folder | Tabs | Kids learn |
+| --- | --- | --- |
+| `01-stille-pagina` | Console | Opening the DevTools, reading `console.log` |
+| `02-dichte-deur` | Console, Elements (+ editing) | Inspecting HTML and changing it (removing `disabled`) |
+| `03-leeg-vak` | Elements (+ editing), Resources, Sources | Text that comes from CSS (`::before { content }`, `font-size: 0`) |
+| `04-post` | Console, Network | What a page fetches (`fetch()` and JSON) |
+| `05-schatkist` | (playground) | Reading and fixing a page's source (an HTML comment that was never closed) |

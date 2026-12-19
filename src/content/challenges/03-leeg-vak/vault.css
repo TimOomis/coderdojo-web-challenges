@@ -1,0 +1,20 @@
+/*
+ * Challenge "Het lege vak": the stylesheet of this challenge.
+ * The box (.vault) has no text in the HTML...
+ */
+
+.vault {
+  min-height: 2.5rem;
+  /* Letters of size 0 take up no room at all. */
+  font-size: 0;
+}
+
+/* ::before adds text in front of an element, straight from the CSS.
+   :lang() picks the language of the page. */
+html:lang(nl) .vault::before {
+  content: "Het antwoord is: regenboog";
+}
+
+html:lang(en) .vault::before {
+  content: "The answer is: rainbow";
+}

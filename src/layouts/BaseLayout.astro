@@ -1,0 +1,98 @@
+---
+// The frame of every page: <head>, topbar, main content and footer.
+import Topbar from '../components/Topbar.astro';
+import Footer from '../components/Footer.astro';
+import { getLang, useTranslations, links } from '../i18n/ui';
+import { asset, base } from '../lib/paths';
+import { seasons } from '../seasons';
+import { defaultDevtools, type DevtoolsTab } from '../lib/devtools';
+
+interface Props {
+  /** Page title; the site name is added after it. */
+  title?: string;
+  description?: string;
+  /** Tabs in the DevTools panel (Eruda) on this page. */
+  devtools?: DevtoolsTab[];
+}
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const { title, description = t('site.description'), devtools = defaultDevtools } = Astro.props;
+const fullTitle = title ? `${title} | ${t('site.name')}` : t('site.name');
+// Settings and texts for the DevTools panel (public/js/devtools*.js).
+// They live in <head>, so they don't clutter the <html> line in the Elements tab.
+const devtoolsConfig = JSON.stringify({
+  tabs: devtools,
+  texts: {
+    open: t('devtools.open'),
+    editButton: t('devtools.edit.button'),
+    editAttribute: t('devtools.edit.attribute'),
+    editHtml: t('devtools.edit.html'),
+    editApply: t('devtools.edit.apply'),
+    editCancel: t('devtools.edit.cancel'),
+    editPick: t('devtools.edit.pick'),
+    editError: t('devtools.edit.error'),
+    editErrorOne: t('devtools.edit.error-one'),
+  },
+  // The Start tab (public/js/devtools-intro.js)
+  intro: {
+    title: t('devtools.intro.title'),
+    lead: t('devtools.intro.lead'),
+    safe: t('devtools.intro.safe'),
+    tabs: t('devtools.intro.tabs'),
+    tab: {
+      console: t('devtools.intro.tab.console'),
+      elements: t('devtools.intro.tab.elements'),
+      sources: t('devtools.intro.tab.sources'),
+      resources: t('devtools.intro.tab.resources'),
+      network: t('devtools.intro.tab.network'),
+      info: t('devtools.intro.tab.info'),
+      settings: t('devtools.intro.tab.settings'),
+    },
+    edit: t('devtools.intro.edit'),
+    english: t('devtools.intro.english'),
+    close: t('devtools.intro.close'),
+  },
+}, null, 2).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang={lang} data-site-base={base} data-seasons={JSON.stringify(seasons)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={links.favicon} />
+    <!-- Apply the saved light/dark choice before the page is drawn -->
+    <script is:inline>
+      var siteBase = document.documentElement.dataset.siteBase;
+      var themeKey = siteBase === '/' ? 'theme' : siteBase + 'theme';
+      if (localStorage.getItem(themeKey)) {
+        document.documentElement.dataset.theme = localStorage.getItem(themeKey);
+      }
+    </script>
+    <!-- Pick the seasonal theme (Sinterklaas, Christmas, ...) before the page is drawn -->
+    <script is:inline src={asset('js/season.js')}></script>
+    <link rel="stylesheet" href={asset('css/code013.css')} />
+    <!-- Which DevTools tabs this page shows, and their texts (read by js/devtools.js) -->
+    <script is:inline type="application/json" id="devtools-config" set:html={devtoolsConfig} />
+    <slot name="head" />
+  </head>
+  <body>
+    <!-- DevTools inside the page (Eruda). It starts before every other script in <body>,
+         so it sees every console message; it needs <body> to exist, so not in <head>. -->
+    <script is:inline src={asset('js/vendor/eruda.js')}></script>
+    <script is:inline src={asset('js/devtools.js')}></script>
+    <script is:inline src={asset('js/devtools-edit.js')}></script>
+    <script is:inline src={asset('js/devtools-intro.js')}></script>
+    <Topbar />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script is:inline src={asset('js/vendor/canvas-confetti.js')}></script>
+    <script is:inline src={asset('js/code013.js')}></script>
+    <slot name="scripts" />
+  </body>
+</html>
