@@ -1,0 +1,19 @@
+---
+// Shows the difficulty as five stars plus a word: ★★☆☆☆ Makkelijk.
+import { getLang, useTranslations, type UiKey } from '../i18n/ui';
+
+const t = useTranslations(getLang(Astro.currentLocale));
+
+interface Props {
+  /** 1 (starter) to 5 (expert). */
+  level: 1 | 2 | 3 | 4 | 5;
+}
+const { level } = Astro.props;
+const stars = '★'.repeat(level) + '☆'.repeat(5 - level);
+---
+
+<span class="difficulty">
+  <span class="visually-hidden">{t('difficulty.label')}:</span>
+  <span class="difficulty__stars" aria-hidden="true">{stars}</span>
+  {t(`difficulty.${level}` as UiKey)}
+</span>

@@ -1,0 +1,17 @@
+/*
+ * Challenge "De vluchtende knop": the stylesheet of this challenge.
+ * The button can run around anywhere inside this field.
+ */
+
+.runaway {
+  position: relative;
+  height: 12rem;
+  overflow: hidden;
+}
+
+.runaway button {
+  position: absolute;
+  top: 40%;
+  left: 35%;
+  transition: top 0.15s, left 0.15s;
+}

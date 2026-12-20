@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>De lamp van Robin</title>
+  <style>
+    body {
+      margin: 16px;
+      font-family: sans-serif;
+      color: #222222;
+      background: #ffffff;
+    }
+    /* The lamp. When it's off, it's grey. */
+    #lamp {
+      display: grid;
+      place-items: center;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #9a9a9a;
+      font-size: 56px;
+    }
+    /* The lamp is on: bright yellow light! */
+    #lmap {
+      background: #ffd84d;
+      box-shadow: 0 0 40px 12px #ffe680;
+    }
+    #note {
+      font-size: 1.4em;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Mijn lamp</h1>
+  <p>Mijn lamp hoort fel geel te branden, maar hij blijft grijs. En ik kan het briefje pas lezen als hij aan is!</p>
+
+  <div id="lamp">💡</div>
+  <p id="note"></p>
+
+  <script>
+    // The note only appears when the lamp is on (yellow).
+    var lamp = document.getElementById("lamp");
+    var on = getComputedStyle(lamp).backgroundColor === "rgb(255, 216, 77)";
+    if (on) {
+      // The note is written backwards, so it isn't right here in plain sight.
+      var backwards = "meolbennoz";
+      var note = backwards.split("").reverse().join("");
+      document.getElementById("note").textContent = "Op het briefje staat: " + note;
+    }
+  </script>
+</body>
+</html>

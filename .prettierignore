@@ -1,0 +1,4 @@
+node_modules/
+.astro/
+# Challenge files (e.g. a playground page) are published exactly as written.
+dist/files/

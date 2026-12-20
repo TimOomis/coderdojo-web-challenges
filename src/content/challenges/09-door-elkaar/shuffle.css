@@ -1,0 +1,24 @@
+/*
+ * Challenge "Door elkaar": the stylesheet of this challenge.
+ * Every letter is a little tile. They stand next to each other in a row (flex).
+ */
+
+.letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.letters span {
+  display: inline-block;
+  width: 2.5rem;
+  padding: 0.25rem 0;
+  border-radius: 6px;
+  background: #f2b705;
+  color: #2b2140;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+  text-transform: uppercase;
+}
