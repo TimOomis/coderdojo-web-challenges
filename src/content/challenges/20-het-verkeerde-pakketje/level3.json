@@ -1,0 +1,10 @@
+{
+  "level": 3,
+  "name": { "nl": "Het kasteel", "en": "The castle" },
+  "monsters": 8,
+  "coins": 50,
+  "secret": {
+    "nl": "Je hebt het geheime level gevonden! Het antwoord is: eenhoorn",
+    "en": "You found the secret level! The answer is: unicorn"
+  }
+}
