@@ -1,0 +1,13 @@
+/*
+ * Challenge "Het kleurenslot": the stylesheet of this challenge.
+ */
+
+.color-lock {
+  display: grid;
+  place-items: center;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 1rem;
+  background: #1f6feb;
+  font-size: 3rem;
+}
