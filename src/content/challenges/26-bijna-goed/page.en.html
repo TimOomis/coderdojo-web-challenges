@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The secret word</title>
+  <style>
+    body {
+      margin: 16px;
+      font-family: sans-serif;
+      color: #222222;
+      background: #ffffff;
+    }
+    #word {
+      padding: 12px;
+      border: 3px solid #d0d0d0;
+      border-radius: 8px;
+      font-size: 1.4em;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+    }
+    #word.complete {
+      border-color: #2e9e5b;
+      background: #e6f6ec;
+    }
+  </style>
+</head>
+<body>
+  <h1>The secret word</h1>
+  <p>This code builds the secret word, letter by letter. When all the letters are there, the box turns green.</p>
+  <p id="word"></p>
+
+  <script>
+    // Every number is one letter: its character code. 97 is "a", 98 is "b", and so on.
+    var codes = [108, 105, 103, 104, 116, 104, 111, 117, 115, 101];
+
+    // Go past all the codes and turn each one into a letter.
+    var word = "";
+    for (var i = 1; i < codes.length; i++) {
+      word = word + String.fromCharCode(codes[i]);
+    }
+
+    var box = document.getElementById("word");
+    box.textContent = word;
+
+    // All letters there? Then the box turns green.
+    if (word.length === codes.length) {
+      box.className = "complete";
+    }
+  </script>
+</body>
+</html>

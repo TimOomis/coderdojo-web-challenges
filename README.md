@@ -62,6 +62,13 @@ Every `.js`, `.css`, `.json`, `.html`, `.txt` and `.svg` file in a challenge fol
 
 These files are left out of Prettier and the output check (`.prettierignore`, `scripts/check-output.mjs`), so a puzzle page is published exactly as written, even when it's broken on purpose.
 
+There are 30 challenges, six per level. Each new idea first gets a guided intro (the story says exactly what to type, as in 15 and 17), then practice. Levels 1–3 are for ages 7–11: one or two short sentences of story and three hints, from a nudge to almost the answer. Things to know about Eruda 3.4.3 when you write hints:
+
+- The **Console** runs typed code only when you click **Execute**. <kbd>Enter</kbd> adds a new line. The filter is the funnel at the top right.
+- **Sources** can't open a file on its own. Kids click the file under **Script** or **Stylesheet** in **Resources**, so a challenge that asks them to read a script lists `resources` as well as `sources`.
+- **Resources** shows cookies and localStorage, but can't change them. Challenges that change a value do it in the Console (`localStorage.setItem(…)`, `document.cookie = …`).
+- **Elements** shows text inside an element as `…` until you open it with the triangle.
+
 ## Playground widget (prototype)
 
 A **playground** shows the full source of a small web page in a code box, with the page itself in a window below it. Kids change the code and click *Run* (or press Ctrl + Enter), and the window redraws. It's the "copy the source and fix it" counterpart to editing in Elements: Elements changes the live page, and the playground changes a page's source.
