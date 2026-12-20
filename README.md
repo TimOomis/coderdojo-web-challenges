@@ -42,7 +42,7 @@ How it's set up:
 - **Vendor-UI exception.** Eruda renders inside a shadow DOM that `code013.css` can't reach. The button and the edit boxes therefore have small `<style>` blocks of their own inside that shadow root. They use neutral greys and the code013 colour tokens, which do reach inside. This is the only styling outside `code013.css`.
 - **Eruda's own UI is English only.** Hints name the tabs in English (Console, Elements, Resources, Sources, Network) in both languages.
 
-**Updating Eruda:** run `npm i -D --save-exact eruda@<version>`. Copy `node_modules/eruda/eruda.js` over the vendor file, keep the header, and remove the `sourceMappingURL` line. Then check that double-clicking `disabled` in challenge 2 still works, and that the button and the ✎ button still look right.
+**Updating Eruda:** run `npm i -D --save-exact eruda@<version>`. Copy `node_modules/eruda/eruda.js` over the vendor file, keep the header, and remove the `sourceMappingURL` line. Then check that double-clicking `disabled` in challenge 4 still works, and that the button and the ✎ button still look right.
 
 ## Challenges
 
@@ -79,12 +79,12 @@ A **playground** shows the full source of a small web page in a code box, with t
 - `public/js/playground.js` builds the widget and `ChallengePage` loads it on every challenge page. The styles are under "Playground" in `code013.css`. They're site-specific for now: move them into the design system (DESIGN.md) once the widget is settled.
 - The page runs in an `<iframe srcdoc>` on the same origin, so its `console.log` messages go to the browser console, not to Eruda.
 
-Each proof challenge tests one capability:
+The five proof challenges, each testing one capability, now sit at their place in the levels:
 
 | Folder | Tabs | Kids learn |
 | --- | --- | --- |
 | `01-stille-pagina` | Console | Opening the DevTools, reading `console.log` |
-| `02-dichte-deur` | Console, Elements (+ editing) | Inspecting HTML and changing it (removing `disabled`) |
-| `03-leeg-vak` | Elements (+ editing), Resources, Sources | Text that comes from CSS (`::before { content }`, `font-size: 0`) |
-| `04-post` | Console, Network | What a page fetches (`fetch()` and JSON) |
-| `05-schatkist` | (playground) | Reading and fixing a page's source (an HTML comment that was never closed) |
+| `04-dichte-deur` | Console, Elements (+ editing) | Inspecting HTML and changing it (removing `disabled`) |
+| `12-schatkist` | (playground) | Reading and fixing a page's source (an HTML comment that was never closed) |
+| `13-leeg-vak` | Elements (+ editing), Resources, Sources | Text that comes from CSS (`::before { content }`, `font-size: 0`) |
+| `19-post` | Console, Network | What a page fetches (`fetch()` and JSON) |

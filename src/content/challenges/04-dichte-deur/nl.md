@@ -1,5 +1,5 @@
 ---
-number: 2
+number: 4
 title: De dichte deur
 summary: Achter deze knop ligt het antwoord. Maar de knop wil niet.
 difficulty: 1

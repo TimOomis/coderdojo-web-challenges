@@ -1,5 +1,5 @@
 ---
-number: 5
+number: 12
 title: The treasure chest
 summary: Captain Code made a page for his treasure chest. But where is the chest?
 difficulty: 2

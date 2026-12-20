@@ -1,5 +1,5 @@
 ---
-number: 5
+number: 12
 title: De schatkist
 summary: Kapitein Code heeft een pagina voor zijn schatkist gemaakt. Maar waar is de kist?
 difficulty: 2

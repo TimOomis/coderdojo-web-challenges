@@ -1,5 +1,5 @@
 ---
-number: 2
+number: 4
 title: The locked door
 summary: The answer is behind this button. But the button won't budge.
 difficulty: 1

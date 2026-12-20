@@ -1,5 +1,5 @@
 ---
-number: 3
+number: 13
 title: The empty box
 summary: The answer is in the box. Yet you see nothing.
 difficulty: 3

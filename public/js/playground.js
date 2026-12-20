@@ -22,7 +22,7 @@
 
   function setUp(widget) {
     var texts = widget.dataset;
-    // The challenge page says where the challenge's own files live, e.g. "/files/05-schatkist/".
+    // The challenge page says where the challenge's own files live, e.g. "/files/12-schatkist/".
     var folder = widget.closest("[data-challenge-files]");
     var url = new URL(texts.src, new URL(folder.dataset.challengeFiles, location.href));
     var original = "";
