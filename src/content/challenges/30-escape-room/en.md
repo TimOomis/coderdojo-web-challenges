@@ -28,5 +28,5 @@ The door is locked and the key is gone. Every clue leads you to the next one, an
 <div class="finale" id="escaped" hidden>
 <p class="finale__label">✨ Finale ✨</p>
 <p class="finale__title">🎉 You escaped! 🎉</p>
-<p class="finale__lead">Comments, functions, variables, text, Local Storage, cookies and Network: you used them all. You're a real hacker!</p>
+<p class="finale__lead">Comments, functions, variables, text, Local Storage, cookies and Network: you used them all. You're a real developer!</p>
 </div>

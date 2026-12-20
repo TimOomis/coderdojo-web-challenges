@@ -13,12 +13,35 @@ interface Props {
   description?: string;
   /** Tabs in the DevTools panel (Eruda) on this page. */
   devtools?: DevtoolsTab[];
+  /** Picture for link previews: a 1200×630 PNG or JPG in public/. Default: the card in the page's language. */
+  image?: string;
+  imageAlt?: string;
+  /** Open Graph type: "website" for the home page, "article" for a challenge. */
+  type?: 'website' | 'article';
 }
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
-const { title, description = t('site.description'), devtools = defaultDevtools } = Astro.props;
+const {
+  title,
+  description = t('site.description'),
+  devtools = defaultDevtools,
+  image = `og/card.${lang}.jpg`,
+  imageAlt = t('og.image-alt'),
+  type = 'website',
+} = Astro.props;
 const fullTitle = title ? `${title} | ${t('site.name')}` : t('site.name');
+// Link previews need full addresses (https://...). In the GitHub Pages build SITE_URL sets
+// Astro.site (see astro.config.mjs); without it (npm run dev) we fall back to the current address.
+const siteOrigin = Astro.site ?? Astro.url;
+const pageUrl = new URL(Astro.url.pathname, siteOrigin).href;
+const imageUrl = new URL(asset(image), siteOrigin).href;
+// The same page in the other language, for hreflang and og:locale:alternate.
+const otherLang = lang === 'nl' ? 'en' : 'nl';
+const pathInLang = Astro.url.pathname.slice(base.length).replace(/^en(\/|$)/, '');
+const urlIn = (l: typeof lang) =>
+  new URL(base + (l === 'en' ? 'en/' : '') + pathInLang, siteOrigin).href;
+const ogLocale = { nl: 'nl_NL', en: 'en_GB' };
 // Settings and texts for the DevTools panel (public/js/devtools*.js).
 // They live in <head>, so they don't clutter the <html> line in the Elements tab.
 const devtoolsConfig = JSON.stringify({
@@ -63,6 +86,22 @@ const devtoolsConfig = JSON.stringify({
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={pageUrl} />
+    <link rel="alternate" hreflang={lang} href={urlIn(lang)} />
+    <link rel="alternate" hreflang={otherLang} href={urlIn(otherLang)} />
+    <!-- Link preview: what WhatsApp, Discord, Teams and others show when you share this page -->
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={t('site.name')} />
+    <meta property="og:title" content={title ?? t('site.name')} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    <meta property="og:locale:alternate" content={ogLocale[otherLang]} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href={links.favicon} />
     <!-- Apply the saved light/dark choice before the page is drawn -->
     <script is:inline>

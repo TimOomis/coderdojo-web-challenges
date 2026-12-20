@@ -14,6 +14,7 @@ export const ui = {
   nl: {
     'site.name': 'CoderDojo Tilburg Web Challenges',
     'site.description': 'Kijk onder de motorkap van websites: HTML, CSS, JavaScript en de DevTools, met de challenges van CoderDojo Tilburg.',
+    'og.image-alt': 'Een code-editor met de titel Web Challenges: kijk onder de motorkap van websites met CoderDojo Tilburg.',
     'nav.label': 'Hoofdmenu',
     'nav.main-site': 'code013.nl',
     'theme.toggle': 'Wissel tussen licht en donker',
@@ -30,7 +31,7 @@ export const ui = {
     'level.2': 'De pagina veranderen',
     'level.3': 'De Console en de bestanden van de pagina',
     'level.4': 'Zelf dingen vinden',
-    'level.5': 'Voor echte hackers',
+    'level.5': 'Voor echte experts',
     'finale.label': 'Finale',
     'finale.title': 'De grote finale',
     'finale.lead': 'Alles wat je in de levels hebt geleerd, komt hier samen. Kom jij uit de escape room?',
@@ -108,6 +109,7 @@ export const ui = {
   en: {
     'site.name': 'CoderDojo Tilburg Web Challenges',
     'site.description': 'Look under the hood of websites: HTML, CSS, JavaScript and the DevTools, with the CoderDojo Tilburg challenges.',
+    'og.image-alt': 'A code editor with the title Web Challenges: look under the hood of websites with CoderDojo Tilburg.',
     'nav.label': 'Main menu',
     'nav.main-site': 'code013.nl',
     'theme.toggle': 'Switch between light and dark',
@@ -124,7 +126,7 @@ export const ui = {
     'level.2': 'Change the page',
     'level.3': 'The Console and the page’s files',
     'level.4': 'Finding things yourself',
-    'level.5': 'For real hackers',
+    'level.5': 'For real experts',
     'finale.label': 'Finale',
     'finale.title': 'The grand finale',
     'finale.lead': 'Everything you learned in the levels comes together here. Can you escape the room?',

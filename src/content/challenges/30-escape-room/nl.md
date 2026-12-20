@@ -28,5 +28,5 @@ De deur is op slot en de sleutel is weg. Elke aanwijzing brengt je bij de volgen
 <div class="finale" id="escaped" hidden>
 <p class="finale__label">✨ Finale ✨</p>
 <p class="finale__title">🎉 Je bent ontsnapt! 🎉</p>
-<p class="finale__lead">Commentaar, functies, variabelen, tekst, Local Storage, koekjes en Network: je hebt ze allemaal gebruikt. Jij bent een echte hacker!</p>
+<p class="finale__lead">Commentaar, functies, variabelen, tekst, Local Storage, koekjes en Network: je hebt ze allemaal gebruikt. Jij bent een echte programmeur!</p>
 </div>

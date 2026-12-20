@@ -11,6 +11,35 @@ npm run hash -- "answer"
 
 The design-system rules (only `code013.css`, all text through `src/i18n/ui.ts`, no hard-coded `/` paths, readable output) still apply. See the `code013-design` skill (AGENTS.md, DESIGN.md, GUIDE.md).
 
+## Link previews
+
+When someone shares a link (WhatsApp, Discord, Teams, Slack, …), the app shows a card. `src/layouts/BaseLayout.astro` adds the Open Graph and Twitter tags for every page: the home page gets the site name and description, and each challenge its own title and summary. Dutch pages show a Dutch picture, English pages an English one.
+
+- **Picture:** `public/og/card.nl.jpg` for Dutch pages and `public/og/card.en.jpg` for English ones (1200×630). Keep them small (now ~140 KB), or some apps skip them. A page can pass another picture with BaseLayout's `image` prop.
+- **Source:** `public/og/card.svg`, one file for both languages: opened as `card.svg` it shows Dutch, as `card.svg#en` English (the texts with `class="nl"` / `class="en"`). Keep the important parts in the middle, because some apps crop to a square. The logo text uses Oswald (`public/og/Oswald.ttf`, SIL Open Font License in `OFL.txt`), which is close to the CoderDojo Tilburg logo.
+- **Making the JPGs** after changing the SVG: render both languages with Edge (or Chrome) from Git Bash, then save them as JPG (quality 90) from PowerShell:
+
+  ```bash
+  edge="/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"; og="$PWD/public/og"
+  for l in nl en; do f=""; [ $l = en ] && f="#en"
+    "$edge" --headless=new --hide-scrollbars --allow-file-access-from-files --virtual-time-budget=2000 --force-device-scale-factor=1 --window-size=1200,630 --screenshot="$og/card.$l.png" "file:///$og/card.svg$f"
+  done
+  ```
+
+  ```powershell
+  Add-Type -AssemblyName System.Drawing
+  $jpeg = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' }
+  $q = New-Object System.Drawing.Imaging.EncoderParameters 1
+  $q.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), 90L
+  foreach ($l in 'nl', 'en') {
+    $img = [System.Drawing.Image]::FromFile("$PWD\public\og\card.$l.png"); $img.Save("$PWD\public\og\card.$l.jpg", $jpeg, $q); $img.Dispose()
+    Remove-Item "public\og\card.$l.png"
+  }
+  ```
+
+- **Full addresses:** previews need `https://…` links, so the build needs `SITE_URL` (the GitHub Pages workflow sets it). Without it (`npm run dev`) the tags point at localhost.
+- **Testing:** after deploying, paste a link into [opengraph.xyz](https://www.opengraph.xyz/). Apps remember old previews for days; the Facebook Sharing Debugger and LinkedIn Post Inspector make them look again.
+
 ## DevTools in the page: Eruda
 
 Every page has [Eruda](https://github.com/liriliri/eruda) (MIT), a DevTools panel that lives inside the page. Kids open it with the purple **</> DevTools** button at the bottom right. It works the same on every laptop, Chromebook and tablet, so challenges don't depend on F12 or on one particular browser.
