@@ -32,6 +32,8 @@ const challenges = defineCollection({
     scripts: z.array(z.string().regex(/^[\w-]+\.js$/)).default([]),
     /** Optional: stylesheets in this challenge's folder to load on its page, e.g. ["stijl.css"]. */
     styles: z.array(z.string().regex(/^[\w-]+\.css$/)).default([]),
+    /** Optional: the last, big challenge. The home page shows it in a section of its own, after the levels. */
+    finale: z.boolean().default(false),
     /** Optional: tabs in the DevTools panel on this page, e.g. [console, elements, edit]. */
     devtools: z.array(z.enum(devtoolsTabs)).optional(),
   }),

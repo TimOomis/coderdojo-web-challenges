@@ -985,6 +985,111 @@ a.challenge-tile:hover {
 .progress--small progress {
   height: 0.5rem;
 }
+/* A level's tiles are wide rectangles: three on a row (two, or one, on smaller screens).
+   The grid has 6 tracks and a tile spans 2. When the last row isn't full, its tiles
+   stretch to fill it, so no tile is ever left alone on a short row. */
+.level .challenge-grid {
+  grid-template-columns: 1fr;
+}
+.level .challenge-tile {
+  aspect-ratio: auto;
+  min-height: 7.5rem;
+}
+@media (min-width: 480px) {
+  .level .challenge-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  /* An odd last tile takes the whole row */
+  .level .challenge-grid > li:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+}
+@media (min-width: 992px) {
+  .level .challenge-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .level .challenge-grid > li,
+  .level .challenge-grid > li:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+  /* Last row with two tiles: each takes half */
+  .level .challenge-grid > li:nth-last-child(2):nth-child(3n + 1),
+  .level .challenge-grid > li:last-child:nth-child(3n + 2) {
+    grid-column: span 3;
+  }
+  /* Last row with one tile: it takes the whole row */
+  .level .challenge-grid > li:last-child:nth-child(3n + 1) {
+    grid-column: span 6;
+  }
+}
+
+/* --- Finale: the last challenge, in a starry section of its own after the levels --- */
+.finale {
+  position: relative;
+  margin-top: var(--space-6);
+  padding: var(--space-5) var(--space-4);
+  overflow: hidden;
+  border-radius: var(--radius-large);
+  color: var(--color-on-accent);
+  /* Stars on a dark version of the accent colour, so the finale follows the season too */
+  background:
+    radial-gradient(circle at 12% 22%, rgba(255, 255, 255, 0.9) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 78% 14%, rgba(255, 255, 255, 0.8) 0 1px, transparent 2px),
+    radial-gradient(circle at 88% 70%, rgba(255, 255, 255, 0.9) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 30% 82%, rgba(255, 255, 255, 0.7) 0 1px, transparent 2px),
+    radial-gradient(circle at 55% 35%, rgba(255, 255, 255, 0.6) 0 1px, transparent 2px),
+    radial-gradient(circle at 50% 120%, var(--color-warning), transparent 55%),
+    linear-gradient(160deg, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.25)),
+    var(--color-accent);
+  box-shadow: var(--shadow-card-hover);
+  text-align: center;
+}
+.finale__label {
+  margin: 0 0 var(--space-2);
+  color: var(--color-warning);
+  font-size: var(--size-label);
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.finale__title {
+  margin: 0 0 var(--space-2);
+  color: inherit;
+  font-size: 2.25rem;
+}
+.finale__lead {
+  max-width: 34rem;
+  margin: 0 auto var(--space-4);
+  color: var(--color-banner-text-muted);
+}
+.challenge-grid--finale {
+  grid-template-columns: minmax(0, 26rem);
+  justify-content: center;
+}
+/* The finale tile: gold and glowing. :where() keeps this weak, so the solved state still wins. */
+:where(.challenge-grid--finale) .challenge-tile {
+  --tile-background: var(--color-warning);
+  /* The footer colour is dark in light and dark mode, so it reads well on gold in both. */
+  --tile-text: var(--color-footer-background);
+  aspect-ratio: auto;
+  min-height: 9rem;
+  text-align: left;
+  animation: finale-glow 2.5s ease-in-out infinite alternate;
+}
+.challenge-grid--finale .challenge-tile__number {
+  font-size: 3.5rem;
+}
+.challenge-grid--finale .challenge-tile__title {
+  font-size: 1.5rem;
+}
+@keyframes finale-glow {
+  from {
+    box-shadow: 0 0 12px rgba(255, 193, 7, 0.35);
+  }
+  to {
+    box-shadow: 0 0 36px rgba(255, 193, 7, 0.8);
+  }
+}
 
 /* --- Challenge nav: previous / all challenges / next, under a challenge --- */
 .challenge-nav {

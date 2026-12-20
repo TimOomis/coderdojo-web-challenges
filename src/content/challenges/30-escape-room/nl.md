@@ -3,6 +3,7 @@ number: 30
 title: Escape room
 summary: Je zit opgesloten. Kom jij eruit?
 difficulty: 5
+finale: true
 answer: 759109626673bb3eabbd2a8e969992b3b19d425a184ddd863eae5ee3ffe96ba7
 answerCheck: sha256
 devtools: [console, elements, sources, resources, network, info]

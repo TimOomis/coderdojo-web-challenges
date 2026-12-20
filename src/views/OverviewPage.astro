@@ -1,6 +1,7 @@
 ---
 // The home page: banner, the challenges grouped by level (with progress), and the sign-up box.
 // A challenge's level is its `difficulty` (1–5), so the levels run from easy to hard.
+// A challenge with `finale: true` gets a section of its own after the levels.
 // Used by src/pages/index.astro (NL) and src/pages/en/index.astro (EN).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Banner from '../components/Banner.astro';
@@ -17,8 +18,10 @@ const t = useTranslations(lang);
 const challenges = await getChallenges(lang);
 const first = challenges[0];
 // Only the levels that have challenges, easiest first.
+const inLevels = challenges.filter((entry) => !entry.data.finale);
+const finale = challenges.filter((entry) => entry.data.finale);
 const levels = ([1, 2, 3, 4, 5] as const)
-  .map((level) => ({ level, entries: challenges.filter((entry) => entry.data.difficulty === level) }))
+  .map((level) => ({ level, entries: inLevels.filter((entry) => entry.data.difficulty === level) }))
   .filter(({ entries }) => entries.length > 0);
 ---
 
@@ -56,6 +59,26 @@ const levels = ([1, 2, 3, 4, 5] as const)
             </ul>
           </section>
         ))
+      }
+      {
+        finale.length > 0 && (
+          <section class="finale" aria-labelledby="finale">
+            <p class="finale__label">✨ {t('finale.label')} ✨</p>
+            <h3 class="finale__title" id="finale">{t('finale.title')}</h3>
+            <p class="finale__lead">{t('finale.lead')}</p>
+            <ul class="challenge-grid challenge-grid--finale">
+              {finale.map((entry) => (
+                <ChallengeTile
+                  id={slugOf(entry)}
+                  number={entry.data.number}
+                  title={entry.data.title}
+                  href={challengeUrl(lang, entry)}
+                  opensOn={entry.data.opensOn}
+                />
+              ))}
+            </ul>
+          </section>
+        )
       }
     </div>
   </section>

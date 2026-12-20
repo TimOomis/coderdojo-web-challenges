@@ -46,7 +46,7 @@ How it's set up:
 
 ## Challenges
 
-Each challenge is one folder in `src/content/challenges/` with `nl.md`, `en.md` and its own files. Its `difficulty` (1–5) is also its **level**: the home page groups the challenges into level sections, each with its own progress bar, and puts a border around the first unsolved challenge ("Up next"). Level names are `level.1`–`level.5` in `ui.ts`. Levels don't lock: kids may skip ahead.
+Each challenge is one folder in `src/content/challenges/` with `nl.md`, `en.md` and its own files. Its `difficulty` (1–5) is also its **level**: the home page groups the challenges into level sections of wide tiles, three on a row (a short last row stretches, so no tile is left alone), each with its own progress bar, and puts a border around the first unsolved challenge ("Up next"). Level names are `level.1`–`level.5` in `ui.ts`. Levels don't lock: kids may skip ahead.
 
 Front matter as in GUIDE.md §4, plus:
 
@@ -55,6 +55,7 @@ Front matter as in GUIDE.md §4, plus:
 | `devtools` | Tabs in the panel: `console`, `elements`, `sources`, `resources`, `network`, `info`, plus `edit` to allow editing in Elements. Default: `[console]`. |
 | `styles` | CSS files in the folder to load on the page, e.g. `[vault.css]`. |
 | `scripts` | JS files in the folder to load on the page (as in GUIDE.md). |
+| `finale` | `true` for the last, big challenge (30, the escape room). The home page shows it in a starry section of its own after the levels, instead of in its level. |
 
 Name these files, and the ids and classes they use, in English (`door.js`, `vault.css`, `message.json`), so the code reads the same for every kid. The folder name (the URL) and the story stay in the page's language.
 

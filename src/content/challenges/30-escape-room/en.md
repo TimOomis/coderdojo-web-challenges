@@ -3,6 +3,7 @@ number: 30
 title: Escape room
 summary: You're locked in. Can you get out?
 difficulty: 5
+finale: true
 answer: 13b1f7ec5beaefc781e43a3b344371cd49923a8a05edd71844b92f56f6a08d38
 answerCheck: sha256
 devtools: [console, elements, sources, resources, network, info]
