@@ -1,7 +1,7 @@
 ---
 number: 25
 title: Geheime ingang
-summary: De makers van deze website hebben een eigen ingang.
+summary: De developers van deze website hebben een eigen ingang.
 difficulty: 5
 answer: 0622f61c769c18408dc089f5a0ec7628e5d323671010b9475e902bcdf1ac8398
 answerCheck: sha256
@@ -14,9 +14,9 @@ hints:
   - Zet <code>?mode=developer</code> achter het adres van deze pagina en druk op <kbd>Enter</kbd>.
 ---
 
-De makers van deze website hebben een geheime ingang, zodat ze altijd binnen kunnen. Je komt er alleen in met het goede adres.
+De developers van deze website hebben een geheime ingang, zodat ze altijd binnen kunnen. Je komt er alleen in met het goede adres.
 
-<div class="widget" id="entrance" data-open="🚪 Welkom, maker! Het antwoord is:" data-closed="🚫 Deze ingang is dicht.">
+<div class="widget" id="entrance" data-open="🚪 Welkom, developer! Het antwoord is:" data-closed="🚫 Deze ingang is dicht.">
 <p class="widget__title">De ingang</p>
 <p class="widget__output" aria-live="polite"></p>
 </div>

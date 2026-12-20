@@ -40,11 +40,13 @@
     }
 
     var box = document.getElementById("word");
-    box.textContent = word;
 
-    // All letters there? Then the box turns green.
+    // All letters there? Then show the word, and the box turns green.
     if (word.length === codes.length) {
+      box.textContent = word;
       box.className = "complete";
+    } else {
+      box.textContent = "Not all the letters yet: " + word.length + " of " + codes.length;
     }
   </script>
 </body>

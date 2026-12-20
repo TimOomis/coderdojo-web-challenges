@@ -12,8 +12,8 @@ scripts:
   - lock.js
 hints:
   - Kijk in de <strong>Console</strong>. Daar staat welke functie het slot opent.
-  - Tussen de haakjes van <code>unlock()</code> zet je de kleur van het slot, tussen aanhalingstekens.
-  - Typ <code>unlock("blauw")</code> in de Console en klik op <strong>Execute</strong>.
+  - Tussen de haakjes van <code>unlock()</code> zet je de kleur van het slot.
+  - Typ <code>unlock(blauw)</code> in de Console en klik op <strong>Execute</strong>.
 ---
 
 Dit slot heeft geen sleutelgat, alleen een kleur. De Console weet hoe je het openmaakt.

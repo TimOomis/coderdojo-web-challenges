@@ -1,5 +1,5 @@
 /*
- * Challenge "Geheime ingang": the website's back door, for its makers only.
+ * Challenge "Geheime ingang": the website's back door, for its developers only.
  * It opens when the address of the page asks for the right "mode".
  */
 (function () {
@@ -19,7 +19,7 @@
   // location.search is the part of the address after the "?", e.g. "?colour=red".
   var params = new URLSearchParams(location.search);
 
-  // The makers' secret mode, written backwards so nobody can guess it.
+  // The developers' secret mode, written backwards so nobody can guess it.
   var secretMode = "repoleved".split("").reverse().join("");
 
   if (params.get("mode") === secretMode) {

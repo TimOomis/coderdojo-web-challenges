@@ -3,7 +3,7 @@ number: 22
 title: Het rekenslot
 summary: Dit slot heeft een geheime cijfercode.
 difficulty: 4
-answer: 495a82a830e3272da370c15e6baf3f6a7e00f1b499b53a9c7da924bdbb0a0661
+answer: 31c1702411fb40f80ec139c3b60cd7dc975119ee3cb60fa403159326912b10cb
 answerCheck: sha256
 devtools: [resources, sources]
 scripts:
@@ -14,10 +14,10 @@ hints:
   - De code is <code>3 * 7 + 4</code>. Reken dat uit (eerst keer, dan plus) en typ de uitkomst in het slot.
 ---
 
-Dit slot gaat open met een geheime cijfercode. Die staat nergens op de pagina. Maar het slot moet zelf toch ook weten wat goed is?
+Deze oude zeemanskist zit dicht met een slot met een geheime cijfercode. Die staat nergens op de pagina. Maar het slot moet zelf toch ook weten wat goed is?
 
-<div class="widget" id="code-lock" data-open="🔓 Open! Achter het slot ligt:" data-wrong="❌ Verkeerde code.">
-<p class="widget__title">Het slot</p>
+<div class="widget" id="code-lock" data-open="🔓 Open! In de kist ligt een oude" data-wrong="❌ Verkeerde code.">
+<p class="widget__title">De zeemanskist</p>
 <form class="field-row">
 <input class="field__input" type="text" inputmode="numeric" aria-label="Code" placeholder="Code">
 <button class="button button--primary" type="submit">Open</button>

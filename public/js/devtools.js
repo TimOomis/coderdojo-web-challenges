@@ -62,6 +62,42 @@
 
   makeButtonClear();
   noBodyHighlight();
+  tidyResources();
+
+  // The Resources tab lists a lot. Kids mostly need the page's scripts and stylesheets, and
+  // sometimes localStorage or a cookie. So: put those first, hide Session Storage, Iframe and
+  // Image, and leave out the site's own localStorage keys (theme, season, solved challenges,
+  // wrong answers, "Start tab seen"), so only a challenge's own keys show up.
+  // This uses Eruda internals (_$el, _localStorage, _refreshStorage, _storeData), which is
+  // one more reason the Eruda version is pinned.
+  function tidyResources() {
+    var resources = eruda.get("resources");
+    if (!resources || !resources._$el) return;
+
+    var panel = resources._$el.get(0);
+    ["script", "stylesheet", "local-storage", "cookie"].forEach(function (name) {
+      var section = panel.querySelector(".eruda-" + name);
+      if (section) panel.appendChild(section);
+    });
+    ["session-storage", "iframe", "image"].forEach(function (name) {
+      var section = panel.querySelector(".eruda-" + name);
+      if (section) section.style.display = "none";
+    });
+
+    var storage = resources._localStorage;
+    if (!storage || typeof storage._refreshStorage !== "function") return;
+    var base = root.dataset.siteBase || "/";
+    var siteKey = /^(theme|season|devtools-intro-seen|solved:|wrong:)/;
+    var refreshStorage = storage._refreshStorage;
+    storage._refreshStorage = function () {
+      refreshStorage.call(this);
+      this._storeData = (this._storeData || []).filter(function (item) {
+        var key = base !== "/" && item.key.indexOf(base) === 0 ? item.key.slice(base.length) : item.key;
+        return !siteKey.test(key);
+      });
+    };
+    storage.refresh();
+  }
 
   // On a wide screen, Elements colours the selected element on the page itself. When you
   // haven't picked anything yet, Eruda selects <body>, so the whole page turned blue with a

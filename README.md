@@ -68,6 +68,7 @@ There are 30 challenges, six per level. Each new idea first gets a guided intro 
 - The **Console** runs typed code only when you click **Execute**. <kbd>Enter</kbd> adds a new line. The filter is the funnel at the top right.
 - **Sources** can't open a file on its own. Kids click the file under **Script** or **Stylesheet** in **Resources**, so a challenge that asks them to read a script lists `resources` as well as `sources`.
 - **Resources** shows cookies and localStorage, but can't change them. Challenges that change a value do it in the Console (`localStorage.setItem(…)`, `document.cookie = …`).
+- **Resources** is tidied by `devtools.js`: Script, Stylesheet, Local Storage and Cookie come first; Session Storage, Iframe and Image are hidden; and the site's own localStorage keys (`theme`, `season`, `solved:…`, `wrong:…`, `devtools-intro-seen`) are left out, so kids only see a challenge's own keys. This wraps Eruda internals (`_localStorage._refreshStorage`), another reason the version is pinned.
 - **Elements** shows text inside an element as `…` until you open it with the triangle.
 
 ## Playground widget (prototype)

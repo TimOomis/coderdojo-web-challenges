@@ -8,7 +8,7 @@ answerCheck: sha256
 hints:
   - 'Een groot stuk van de code komt niet op de pagina. Kijk goed waar dat stuk begint.'
   - 'Het stuk begint met <code>&lt;!--</code>. Dat is een <strong>HTML-commentaar</strong>: alles tot aan <code>--&gt;</code> doet niet mee.'
-  - 'Zet <code>--&gt;</code> achter de regel met <em>De kist is nog niet klaar.</em> en klik op <strong>Uitvoeren</strong>.'
+  - 'Zet <code>--&gt;</code> achter de regel <em>Notitie voor mezelf: hieronder komt de schatkist</em> en klik op <strong>Uitvoeren</strong>.'
 ---
 
 Kapitein Code heeft een webpagina gemaakt voor zijn schatkist. Op de pagina zou je de kist moeten zien, met de schat erin. Maar als je kijkt... geen kist!

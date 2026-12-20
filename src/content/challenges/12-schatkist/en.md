@@ -8,7 +8,7 @@ answerCheck: sha256
 hints:
   - 'A big part of the code never makes it onto the page. Look closely at where that part starts.'
   - 'It starts with <code>&lt;!--</code>. That is an <strong>HTML comment</strong>: everything up to <code>--&gt;</code> is ignored.'
-  - 'Put <code>--&gt;</code> after the line with <em>The chest isn''t ready yet.</em> and click <strong>Run</strong>.'
+  - 'Put <code>--&gt;</code> after the line <em>Note to self: the treasure chest goes below</em> and click <strong>Run</strong>.'
 ---
 
 Captain Code made a web page for his treasure chest. The page should show the chest, with the treasure inside. But when you look... no chest!

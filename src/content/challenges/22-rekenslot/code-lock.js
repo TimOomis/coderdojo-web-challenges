@@ -1,5 +1,5 @@
 /*
- * Challenge "Het rekenslot": a lock with a secret number code.
+ * Challenge "Het rekenslot": the lock on an old sea chest, with a secret number code.
  */
 (function () {
   "use strict";
@@ -12,8 +12,8 @@
 
   // What's behind the lock, disguised with base64 so it's not right here in plain text.
   var secrets = {
-    nl: atob("emVlbWVlcm1pbg=="),
-    en: atob("bWVybWFpZA==")
+    nl: atob("dmVycmVraWprZXI="),
+    en: atob("Ymlub2N1bGFycw==")
   };
 
   widget.querySelector("form").addEventListener("submit", function (event) {

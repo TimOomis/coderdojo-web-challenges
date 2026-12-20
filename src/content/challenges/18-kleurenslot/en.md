@@ -12,8 +12,8 @@ scripts:
   - lock.js
 hints:
   - Look in the <strong>Console</strong>. It says which function opens the lock.
-  - Between the brackets of <code>unlock()</code> you put the colour of the lock, in quotes.
-  - Type <code>unlock("blue")</code> in the Console and click <strong>Execute</strong>.
+  - Between the brackets of <code>unlock()</code> you put the colour of the lock.
+  - Type <code>unlock(blue)</code> in the Console and click <strong>Execute</strong>.
 ---
 
 This lock has no keyhole, only a colour. The Console knows how to open it.

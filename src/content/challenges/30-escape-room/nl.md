@@ -11,14 +11,22 @@ scripts:
   - escape.js
 hints:
   - Begin bij de HTML van de kamer. Daar staat iets dat je niet op het scherm ziet.
-  - Elke aanwijzing brengt je naar de volgende. Je hebt alles al eens gedaan, in de challenges hiervoor.
-  - Zoek in <strong>Elements</strong> het commentaar in de kamer. Typ dan <code>lookAround()</code> in de Console, kijk in Resources bij Local Storage naar <code>escape-note</code>, en open het adres dat daar staat.
+  - 'Elke aanwijzing brengt je naar de volgende: een functie, een variabele, een stukje tekst, de Local Storage, een koekje en tot slot <strong>Network</strong>.'
+  - 'De volgorde: <code>lookAround()</code>, <code>power = 3</code>, <code>openSafe()</code>, <code>code = code + "ape"</code>, <code>tryCode()</code>, lees <code>escape-note</code> in Resources, <code>document.cookie = "door=open"</code>, klik op de deur en lees het bestand in Network.'
 ---
 
-De deur is op slot en de sleutel is weg. Alles wat je in de challenges hiervoor hebt geleerd, heb je hier nodig. Het codewoord van de deur is het antwoord.
+De deur is op slot en de sleutel is weg. Elke aanwijzing brengt je bij de volgende, en je hebt alles nodig wat je in de levels hebt geleerd. Het codewoord van de deur is het antwoord.
 
-<div class="widget" id="escape" data-found="👀 Je kijkt goed rond... Onder het tapijt ligt een briefje! Je bewaart het in de Local Storage van deze pagina." data-note="Het codewoord van de deur zit in dit bestand:">
+<div class="widget" id="escape">
 <p class="widget__title">De kamer</p>
 <!-- Psst... wie in deze kamer goed rondkijkt, vindt een aanwijzing: lookAround() -->
-<p>🚪🔒 🛋️ 🪴 🖼️ 🧶</p>
+<p>🛋️ 🪴 🖼️ 🧶 🔐</p>
+<button class="button button--primary" type="button">🚪 Probeer de deur</button>
+<p class="widget__output" aria-live="polite"></p>
+</div>
+
+<div class="finale" id="escaped" hidden>
+<p class="finale__label">✨ Finale ✨</p>
+<p class="finale__title">🎉 Je bent ontsnapt! 🎉</p>
+<p class="finale__lead">Commentaar, functies, variabelen, tekst, Local Storage, koekjes en Network: je hebt ze allemaal gebruikt. Jij bent een echte hacker!</p>
 </div>

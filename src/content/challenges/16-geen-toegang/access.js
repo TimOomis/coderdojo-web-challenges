@@ -19,6 +19,9 @@ var isAdmin = false;
   };
   var lang = document.documentElement.lang === "en" ? "en" : "nl";
 
+  // A tip for whoever opens the Console.
+  console.log(widget.dataset.tip);
+
   widget.querySelector("button").addEventListener("click", function () {
     // The button checks isAdmin every time you click it.
     if (window.isAdmin === true) {

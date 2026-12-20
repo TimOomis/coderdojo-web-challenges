@@ -18,6 +18,14 @@
   // The lock is blue. It understands Dutch and English.
   var colours = ["blue", "blauw"];
 
+  // Colour names you can type in the Console as they are, without quotes:
+  // each variable holds its own name as text, so blue is "blue".
+  ["blue", "blauw", "red", "rood", "green", "groen", "yellow", "geel", "orange", "oranje", "purple", "paars"].forEach(
+    function (name) {
+      window[name] = name;
+    }
+  );
+
   console.log(lock.dataset.tip);
 
   // window.unlock makes the function reachable from the Console.
